@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { RoundState } from '@doot-games/engine'
 import { injectDootRoom } from '@doot-games/engine/vue'
-import { nextTick, ref, computed, watch } from 'vue'
+import { nextTick, ref, computed, watch, onMounted } from 'vue'
 import type { VideoGuessContent, VideoGuessInput } from './block'
 
 const props = defineProps<{
@@ -17,6 +17,7 @@ const showLive = ref(props.content.hideUntilReveal === false)
 const showDistribution = computed(() => revealed.value || showLive.value)
 const isMuted = ref(false)
 const videoEl = ref<HTMLVideoElement | null>(null)
+const promptAnchorSelector = ref<string | null>(null)
 
 const summary = computed(
   () =>
@@ -68,6 +69,23 @@ watch(
   { immediate: true },
 )
 
+onMounted(() => {
+  const candidates = [
+    '.stage-grid .round-prompt',
+    '.stage-grid .prompt',
+    '.host-stage .round-prompt',
+    '.round-prompt',
+    '.stage-prompt',
+    '.host-prompt',
+  ]
+  for (const sel of candidates) {
+    if (document.querySelector(sel)) {
+      promptAnchorSelector.value = sel
+      break
+    }
+  }
+})
+
 const lockedCount = computed(() => {
   let n = 0
   for (const v of props.inputs.values()) if (v?.choice != null) n++
@@ -91,6 +109,12 @@ const correctIndex = computed(
 )
 const correctOption = computed(() =>
   correctIndex.value >= 0 ? props.content.options[correctIndex.value] : undefined,
+)
+const answerText = computed(
+  () =>
+    summary.value?.correctLabel ||
+    correctOption.value?.label ||
+    (correctIndex.value >= 0 ? `Option ${letter(correctIndex.value)}` : '—'),
 )
 
 const correctCount = computed(() =>
@@ -127,7 +151,17 @@ function onVideoError() {
 </script>
 
 <template>
-  <div class="vg-stage">
+  <Teleport v-if="revealed && promptAnchorSelector" :to="promptAnchorSelector">
+    <div class="vg-below-question">
+      <span class="kicker">{{ summary?.revealVideo ? 'La réponse' : 'The answer' }}</span>
+      <strong class="winner">{{ answerText }}</strong>
+      <span v-if="lockedCount > 0" class="tally">
+        <span class="mono">{{ correctCount }}</span> of {{ lockedCount }} guessed right
+      </span>
+    </div>
+  </Teleport>
+
+  <div class="vg-stage" :class="{ 'is-revealed': revealed }">
     <div v-if="activeVideoSrc" class="video-wrap">
       <video
         ref="videoEl"
@@ -149,17 +183,15 @@ function onVideoError() {
       </div>
     </div>
 
-    <div v-if="revealed" class="reveal-banner">
+    <div v-if="revealed && !promptAnchorSelector" class="reveal-banner">
       <span class="kicker">{{ summary?.revealVideo ? 'La réponse' : 'The answer' }}</span>
-      <strong class="winner">{{
-        correctOption?.label || (correctIndex >= 0 ? `Option ${letter(correctIndex)}` : '—')
-      }}</strong>
+      <strong class="winner">{{ answerText }}</strong>
       <span v-if="lockedCount > 0" class="tally">
         <span class="mono">{{ correctCount }}</span> of {{ lockedCount }} guessed right
       </span>
     </div>
 
-    <template v-else>
+    <template v-else-if="!revealed">
       <ul class="board">
         <li v-for="(opt, i) in content.options" :key="i" class="panel">
           <span v-if="showLetters" class="letter">{{ letter(i) }}</span>
@@ -183,25 +215,35 @@ function onVideoError() {
 
 <style scoped>
 .vg-stage {
-  flex: 1;
-  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
+  min-height: 0;
+  flex: 0 0 auto;
+  flex-shrink: 0;
 }
+
 .video-wrap {
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
 }
+
 .vg-video {
+  width: auto;
   max-width: 100%;
-  max-height: min(44vh, 420px);
+  height: auto;
+  max-height: min(28vh, 240px);
+  object-fit: contain;
   border-radius: var(--radius-lg);
   border: var(--bd) solid var(--line-soft);
   background: #000;
 }
+
 .video-bar,
 .status-row {
   display: flex;
@@ -210,6 +252,7 @@ function onVideoError() {
   gap: 12px;
   flex-wrap: wrap;
 }
+
 .board {
   list-style: none;
   margin: 0;
@@ -218,11 +261,13 @@ function onVideoError() {
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
+
 @media (max-width: 1100px) {
   .board {
     grid-template-columns: 1fr;
   }
 }
+
 .panel {
   display: flex;
   align-items: center;
@@ -233,6 +278,7 @@ function onVideoError() {
   border: var(--bd) solid var(--line-soft);
   font-weight: 700;
 }
+
 .panel .letter {
   flex: none;
   width: 38px;
@@ -245,41 +291,63 @@ function onVideoError() {
   color: var(--primary-ink);
   border: var(--bd) solid var(--line);
 }
+
 .panel .label {
   flex: 1;
   display: flex;
   flex-direction: column;
 }
+
 .panel .sub {
   font-size: 13px;
   color: var(--ink-soft);
   font-weight: 600;
 }
+
 .panel .count {
   font-weight: 800;
   color: var(--ink-soft);
 }
+
+.vg-below-question {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
 .reveal-banner {
+  flex: 0 0 auto;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   gap: 4px;
+  padding-bottom: 4px;
 }
+
 .kicker {
   text-transform: uppercase;
-  font-size: 13px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
   font-weight: 800;
   color: var(--c5);
 }
+
 .winner {
-  font-size: clamp(24px, 4vw, 44px);
+  font-size: clamp(18px, 2.2vw, 28px);
+  line-height: 1.15;
 }
+
 .tally,
 .status {
+  font-size: 13px;
   color: var(--ink-soft);
   font-weight: 700;
 }
+
 .chip-btn {
   background: var(--surface-2);
   border: var(--bd) solid var(--line-soft);
@@ -291,6 +359,7 @@ function onVideoError() {
   font-weight: 700;
   cursor: pointer;
 }
+
 .chip-btn[aria-pressed='true'] {
   background: var(--primary);
   color: var(--primary-ink);
