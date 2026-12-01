@@ -11,6 +11,7 @@ const rounds: RoundInstance[] = ['Round 1', 'Round 2', 'Round 3'].map((subject) 
     revealVideo: '',
     autoplayVideo: true,
     loopPromptVideo: true,
+    mutePromptVideo: false,
     timer: 25,
     hideUntilReveal: true,
     options: [

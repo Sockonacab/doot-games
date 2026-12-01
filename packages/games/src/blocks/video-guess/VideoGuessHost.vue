@@ -138,7 +138,7 @@ function onVideoError() {
         playsinline
         :autoplay="content.autoplayVideo !== false"
         :loop="!revealed && content.loopPromptVideo !== false"
-        :muted="isMuted"
+        :muted="revealed ? isMuted : isMuted || content.mutePromptVideo"
         @error="onVideoError"
       />
       <div class="video-bar">

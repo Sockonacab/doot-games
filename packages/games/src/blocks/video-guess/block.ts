@@ -40,6 +40,10 @@ export const videoGuessContentSchema = z.object({
     .boolean()
     .default(true)
     .describe('Loop the prompt clip while players lock in their answers.'),
+  mutePromptVideo: z
+    .boolean()
+    .default(false)
+    .describe('Mute the prompt video'),
   timer: z
     .number()
     .int()
@@ -74,6 +78,7 @@ export const videoGuessBlock = defineBlock<VideoGuessContent, VideoGuessInput>({
     revealVideo: '',
     autoplayVideo: true,
     loopPromptVideo: true,
+    mutePromptVideo: false,
     timer: 25,
     hideUntilReveal: true,
     options: [
