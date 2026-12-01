@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { RoundState } from '@doot-games/engine'
 import { injectDootRoom } from '@doot-games/engine/vue'
-import { computed, ref } from 'vue'
+import { nextTick, ref, computed, watch } from 'vue'
 import type { VideoGuessContent, VideoGuessInput } from './block'
 
 const props = defineProps<{
@@ -18,6 +18,56 @@ const showDistribution = computed(() => revealed.value || showLive.value)
 const isMuted = ref(false)
 const videoEl = ref<HTMLVideoElement | null>(null)
 
+const summary = computed(
+  () =>
+    room.roundRevealFor(room.round.value.index) as
+      | { correctIndex?: number; correctLabel?: string; revealVideo?: string }
+      | undefined,
+)
+
+const activeVideoSrc = computed(() => {
+  if (revealed.value) {
+    return (
+      summary.value?.revealVideo?.trim() ||
+      props.content.revealVideo?.trim() ||
+      props.content.video?.trim() ||
+      ''
+    )
+  }
+  return props.content.video?.trim() || ''
+})
+
+async function tryEnterRevealFullscreen() {
+  // Only enter fullscreen on the reveal phase, never on the prompt video.
+  if (!revealed.value || props.content.autoplayVideo === false) return
+  await nextTick()
+  const el = videoEl.value
+  if (!el || document.fullscreenElement === el) return
+  try {
+    await el.requestFullscreen?.()
+  } catch {
+    // Browsers may block automatic fullscreen if no recent user gesture occurred.
+  }
+}
+
+function exitFullscreenIfActive() {
+  if (document.fullscreenElement) {
+    void document.exitFullscreen?.().catch(() => {})
+  }
+}
+
+watch(
+  () => [revealed.value, activeVideoSrc.value, props.content.autoplayVideo],
+  ([isRevealed]) => {
+    if (isRevealed) {
+      void tryEnterRevealFullscreen()
+    } else {
+      exitFullscreenIfActive()
+    }
+  },
+  { immediate: true },
+)
+
 const lockedCount = computed(() => {
   let n = 0
   for (const v of props.inputs.values()) if (v?.choice != null) n++
@@ -33,12 +83,6 @@ const counts = computed(() => {
   return out
 })
 
-const summary = computed(
-  () =>
-    room.roundRevealFor(room.round.value.index) as
-      | { correctIndex?: number; correctLabel?: string; revealVideo?: string }
-      | undefined,
-)
 const correctIndex = computed(
   () =>
     summary.value?.correctIndex ??
@@ -48,12 +92,7 @@ const correctIndex = computed(
 const correctOption = computed(() =>
   correctIndex.value >= 0 ? props.content.options[correctIndex.value] : undefined,
 )
-const activeVideoSrc = computed(() => {
-  if (revealed.value) {
-    return summary.value?.revealVideo?.trim() || props.content.revealVideo?.trim() || props.content.video?.trim() || ''
-  }
-  return props.content.video?.trim() || ''
-})
+
 const correctCount = computed(() =>
   correctIndex.value >= 0 ? (counts.value[correctIndex.value] ?? 0) : 0,
 )
