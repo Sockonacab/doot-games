@@ -156,7 +156,7 @@ function onVideoError() {
       <span class="kicker">{{ summary?.revealVideo ? 'La réponse' : 'The answer' }}</span>
       <strong class="winner">{{ answerText }}</strong>
       <span v-if="lockedCount > 0" class="tally">
-        <span class="mono">{{ correctCount }}</span> of {{ lockedCount }} guessed right
+        <span class="mono">{{ correctCount }}</span> sur {{ lockedCount }} ont trouvé
       </span>
     </div>
   </Teleport>
@@ -187,7 +187,7 @@ function onVideoError() {
       <span class="kicker">{{ summary?.revealVideo ? 'La réponse' : 'The answer' }}</span>
       <strong class="winner">{{ answerText }}</strong>
       <span v-if="lockedCount > 0" class="tally">
-        <span class="mono">{{ correctCount }}</span> of {{ lockedCount }} guessed right
+        <span class="mono">{{ correctCount }}</span> sur {{ lockedCount }} ont trouvé
       </span>
     </div>
 

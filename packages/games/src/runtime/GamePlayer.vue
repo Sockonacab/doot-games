@@ -240,15 +240,15 @@ watch(state, (s, prev) => {
 // changes, so every stage transition is announced. Visually hidden: the sighted
 // player sees the same information in the swapped views.
 const stageStatus = computed(() => {
-  if (!room.ready.value) return 'Joining the room.'
-  if (room.phase.value === 'lobby') return "You're in. Waiting for the host to start."
-  if (room.phase.value === 'results') return 'Final results are up.'
-  const r = playableTotal.value > 1 ? `Round ${playableNumber.value} of ${playableTotal.value}: ` : ''
-  if (state.value === 'ready') return `${r}get ready.`
-  if (state.value === 'open') return submitted.value ? `${r}locked in, waiting for everyone else.` : `${r}answers open.`
-  if (state.value === 'locked') return `${r}answers are locked.`
-  if (state.value === 'reveal') return `${r}results are up.`
-  return `${r}in progress.`
+  if (!room.ready.value) return 'Vous allez rejoindre la partie.'
+  if (room.phase.value === 'lobby') return "Vous y êtes, en l'attente de l'hôte pour commencer"
+  if (room.phase.value === 'results') return 'Les résulats sont prêts.'
+  const r = playableTotal.value > 1 ? `Round ${playableNumber.value} sur ${playableTotal.value}: ` : ''
+  if (state.value === 'ready') return `${r}préparez-vous.`
+  if (state.value === 'open') return submitted.value ? `${r}réponse vérouillée, en l'attente des autres.` : `${r}réponses en attente.`
+  if (state.value === 'locked') return `${r}réponses verouillées.`
+  if (state.value === 'reveal') return `${r}résulats prêts.`
+  return `${r}en cours.`
 })
 
 // The config names this round's block, but this client doesn't have it. That
@@ -277,7 +277,7 @@ function reloadPage() {
     <div v-if="!room.ready.value" class="big">Joining…</div>
 
     <div v-else-if="room.phase.value === 'lobby'" class="big">
-      <h2>You are in!</h2>
+      <h2>Vous y êtes!</h2>
       <div v-if="teams.length" class="team-pick">
         <p class="team-pick-label">{{ room.myTeam.value ? 'Your team' : 'Pick your team' }}</p>
         <div class="team-opts" role="group" aria-label="Pick your team">
@@ -299,7 +299,7 @@ function reloadPage() {
         <p><Icon name="mc" :size="15" /> You're the MC. Kick it off when everyone's in.</p>
         <button class="btn btn-primary btn-block" @click="room.sendControl('start')">Start game →</button>
       </template>
-      <p v-else>Waiting for the host to start. Keep this page open.</p>
+      <p v-else>En l'attente de l'hôte. Gardez cette page ouverte.</p>
     </div>
 
     <template v-else-if="room.phase.value === 'results' && room.results.value">
@@ -314,7 +314,7 @@ function reloadPage() {
         :order="config?.settings?.resultsOrder ?? []"
         compact
       />
-      <a class="btn btn-ghost btn-block" href="/">Back to start</a>
+      <a class="btn btn-ghost btn-block" href="/">Retour à l'acceuil</a>
       <ReportButton
         class="results-report"
         :room-code="room.code.value"
@@ -360,7 +360,7 @@ function reloadPage() {
     <div v-else-if="state === 'ready'" class="big">
       <div v-if="playableTotal > 1" class="round-progress">Round {{ playableNumber }} of {{ playableTotal }}</div>
       <h2>{{ prompt || block.name }}</h2>
-      <p>Get ready, this round opens in a moment.</p>
+      <p>Tenez-vous prêts les votes vont ouvrir.</p>
     </div>
 
     <template v-else-if="state === 'open' && !submitted && value != null">
@@ -378,7 +378,7 @@ function reloadPage() {
         v-model="value"
       />
       <button class="btn btn-primary btn-block btn-lg" :disabled="!canSubmit" @click="submit">
-        Lock it in
+        Vérouiller
       </button>
       <p v-if="hostAway" class="host-away" role="status">
         The big screen isn't responding. Your answer is still saved.
@@ -387,12 +387,12 @@ function reloadPage() {
 
     <div v-else-if="state === 'open' && submitted" class="big">
       <span class="lock-check" aria-hidden="true"></span>
-      <h2>Locked in</h2>
-      <p>Waiting for everyone else…</p>
+      <h2>Vote vérouillé</h2>
+      <p>En l'attente des autres joueurs…</p>
     </div>
     <div v-else-if="state === 'locked'" class="big">
-      <h2>Time!</h2>
-      <p>That's locked in. Watch the big screen for what's next.</p>
+      <h2>Temps écoulé!</h2>
+      <p>C'est fait. Regardez le grand écran pour la suite.</p>
     </div>
     <component
       :is="block.PlayerReveal"

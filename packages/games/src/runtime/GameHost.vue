@@ -273,10 +273,10 @@ const isSolo = computed(() => !!block.value?.solo)
 const isJudge = computed(() => !!block.value?.derive)
 const stateLabel = computed(() => {
   const labels = {
-    ready: 'Get ready',
-    open: isJudge.value ? 'Voting open' : 'Answers open',
-    locked: isJudge.value ? 'Voting closed' : 'Answers in',
-    reveal: 'Results',
+    ready: 'Préparez-vous',
+    open: isJudge.value ? 'Ouverture des votes' : 'Ouvert aux votes',
+    locked: isJudge.value ? 'Fermeture des votes' : 'Réponses validés',
+    reveal: 'Resultats',
   }
   return labels[state.value] ?? state.value
 })
@@ -920,26 +920,26 @@ watch(
       <CountdownRing v-if="countdown" :remaining="countdown.remaining" :total="countdown.total" />
       <!-- Display blocks: one button advances past the slide. -->
       <DButton v-if="isDisplay" variant="primary" size="lg" @click="advanceDisplay()">
-        {{ isLast ? 'Final results' : 'Next →' }}
+        {{ isLast ? 'Résultats' : 'Suivant →' }}
       </DButton>
       <DButton v-else-if="room.host.can('open')" variant="primary" size="lg" @click="room.host.openVoting()">
-        {{ isMakeRound ? 'Collect answers' : 'Open voting' }}
+        {{ isMakeRound ? 'Collect answers' : 'Ouvrir les votes' }}
       </DButton>
       <DButton v-else-if="room.host.can('lock')" @click="room.host.lock()">
-        {{ isMakeRound ? 'Lock answers' : 'Lock voting' }}
+        {{ isMakeRound ? 'Lock answers' : 'Fermer les votes' }}
       </DButton>
       <!-- Make round: skip the empty reveal, go straight to the vote. -->
       <DButton v-else-if="room.host.can('reveal') && isMakeRound" variant="primary" size="lg" @click="startVote()">
-        Start the vote →
+        Ouvrir les votes →
       </DButton>
       <DButton v-else-if="room.host.can('reveal')" variant="primary" @click="room.host.reveal()">
-        Reveal
+        Résultats
       </DButton>
       <template v-else-if="state === 'reveal'">
         <DButton v-if="!isLast" variant="primary" size="lg" @click="room.host.next()">
-          Next round
+          Round Suivant
         </DButton>
-        <DButton v-else variant="primary" size="lg" @click="finish()">Final results</DButton>
+        <DButton v-else variant="primary" size="lg" @click="finish()">Résultats finaux</DButton>
       </template>
     </ControlBar>
   </div>

@@ -201,7 +201,7 @@ onBeforeUnmount(() => {
   <div class="results" :class="compact ? 'compact' : 'carousel'">
     <ConfettiBurst v-if="showConfetti" />
     <header class="rhead">
-      <div class="kicker">That is a wrap</div>
+      <div class="kicker">Tu les as écrasés !</div>
       <h1>{{ results.headline }}</h1>
     </header>
 
@@ -212,13 +212,13 @@ onBeforeUnmount(() => {
     <div v-if="compact" class="rgrid">
       <!-- The one thing this player came here to find out, before the room's board. -->
       <section v-if="myResult" class="panel mine" :class="{ won: myResult.place === 1 }">
-        <p class="mine-kicker mono">Your result</p>
+        <p class="mine-kicker mono">Vos résultats</p>
         <p v-if="myResult.ranked" class="mine-place">
           <span class="mine-ord">{{ ordinal(myResult.place) }}</span>
-          <span class="mine-of">of {{ myResult.of }}</span>
+          <span class="mine-of">sur {{ myResult.of }}</span>
         </p>
         <p v-else class="mine-place">
-          <span class="mine-ord none">No score</span>
+          <span class="mine-ord none">Pas de résultat</span>
         </p>
         <!-- The board's own words for this player's line ("2 / 3", "4 votes",
              "$1200 bankroll"): blocks score in their own units, so the card repeats
@@ -228,9 +228,9 @@ onBeforeUnmount(() => {
           {{ myResult.score }} {{ myResult.score === 1 ? 'point' : 'points' }}
         </p>
         <p v-if="myResult.ranked && myResult.sharedWith > 0" class="mine-detail">
-          Tied with {{ myResult.sharedWith }} other player{{ myResult.sharedWith === 1 ? '' : 's' }}.
+          Egalité avec {{ myResult.sharedWith }} autre{{ myResult.sharedWith === 1 ? '' : 's' }} joueur{{ myResult.sharedWith === 1 ? '' : 's' }}.
         </p>
-        <p v-if="!myResult.ranked" class="mine-detail">Nobody scored in this one.</p>
+        <p v-if="!myResult.ranked" class="mine-detail">Personne n'a marqué le moindre point.</p>
       </section>
       <template v-for="(s, si) in slides" :key="si">
         <section v-if="s.kind === 'teams'" class="panel board">

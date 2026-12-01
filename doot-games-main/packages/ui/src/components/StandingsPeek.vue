@@ -39,7 +39,7 @@ const props = withDefaults(
      *  to scroll (a TV can't scroll). It still caps for very large rooms. */
     maxHeight?: string
   }>(),
-  { me: null, teams: () => [], max: 5, title: 'Standings so far', maxHeight: '30vh' },
+  { me: null, teams: () => [], max: 5, title: 'Classement', maxHeight: '30vh' },
 )
 
 const teamRows = computed(() => props.results.teamLeaderboard ?? [])

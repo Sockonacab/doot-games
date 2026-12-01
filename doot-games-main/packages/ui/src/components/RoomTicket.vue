@@ -45,9 +45,9 @@ async function copyLink() {
   <div class="ticket">
     <div class="ticket-main">
       <div class="join-where">
-        Join at <b>{{ domain }}</b>
+        Rejoignez sur <b>{{ domain }}</b>
       </div>
-      <div class="join-sub">and enter the code</div>
+      <div class="join-sub">et entrez le code</div>
       <div class="big-code mono">{{ code }}</div>
       <div class="join-actions">
         <span class="url mono">{{ displayUrl }}</span>
@@ -58,7 +58,7 @@ async function copyLink() {
     </div>
     <div v-if="showQr" class="ticket-qr">
       <QrCode :value="url" :size="168" />
-      <div class="qr-label">Scan to join</div>
+      <div class="qr-label">Scannez pour rejoindre</div>
     </div>
   </div>
 </template>

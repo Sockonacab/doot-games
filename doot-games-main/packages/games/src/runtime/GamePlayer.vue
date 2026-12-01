@@ -240,15 +240,15 @@ watch(state, (s, prev) => {
 // changes, so every stage transition is announced. Visually hidden: the sighted
 // player sees the same information in the swapped views.
 const stageStatus = computed(() => {
-  if (!room.ready.value) return 'Joining the room.'
-  if (room.phase.value === 'lobby') return "You're in. Waiting for the host to start."
-  if (room.phase.value === 'results') return 'Final results are up.'
-  const r = playableTotal.value > 1 ? `Round ${playableNumber.value} of ${playableTotal.value}: ` : ''
-  if (state.value === 'ready') return `${r}get ready.`
-  if (state.value === 'open') return submitted.value ? `${r}locked in, waiting for everyone else.` : `${r}answers open.`
-  if (state.value === 'locked') return `${r}answers are locked.`
-  if (state.value === 'reveal') return `${r}results are up.`
-  return `${r}in progress.`
+  if (!room.ready.value) return 'Vous allez rejoindre la partie.'
+  if (room.phase.value === 'lobby') return "Vous y êtes, en l'attente de l'hôte pour commencer"
+  if (room.phase.value === 'results') return 'Les résulats sont prêts.'
+  const r = playableTotal.value > 1 ? `Round ${playableNumber.value} sur ${playableTotal.value}: ` : ''
+  if (state.value === 'ready') return `${r}préparez-vous.`
+  if (state.value === 'open') return submitted.value ? `${r}réponse vérouillée, en l'attente des autres.` : `${r}réponses en attente.`
+  if (state.value === 'locked') return `${r}réponses verouillées.`
+  if (state.value === 'reveal') return `${r}résulats prêts.`
+  return `${r}en cours.`
 })
 
 // The config names this round's block, but this client doesn't have it. That

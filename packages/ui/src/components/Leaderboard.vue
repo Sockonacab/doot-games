@@ -95,7 +95,7 @@ const isMe = (e: Entry) => !!props.highlight && (e.id === props.highlight || e.n
             {{ e.name }}
             <!-- Colour alone must never carry meaning, so the viewer's own row is
                  labelled as well as tinted. -->
-            <span v-if="isMe(e)" class="you">You</span>
+            <span v-if="isMe(e)" class="you">Vous</span>
           </span>
           <span v-if="e.detail" class="dt">{{ e.detail }}</span>
         </span>
@@ -103,14 +103,14 @@ const isMe = (e: Entry) => !!props.highlight && (e.id === props.highlight || e.n
       </li>
     </ol>
     <p v-if="showRest && hiddenCount" class="lb-rest mono">
-      + {{ hiddenCount }} more player{{ hiddenCount === 1 ? '' : 's' }}
+      + {{ hiddenCount }} plus de joueur{{ hiddenCount === 1 ? '' : 's' }}
     </p>
     <ol v-if="pinnedRow" class="lb pinned">
       <li class="lb-row me">
         <span class="rank">{{ pinnedRow.rank }}</span>
         <Avatar :name="pinnedRow.name" :id="pinnedRow.id ?? pinnedRow.name" :size="32" class="av" />
         <span class="who">
-          <span class="nm">{{ pinnedRow.name }}<span class="you">You</span></span>
+          <span class="nm">{{ pinnedRow.name }}<span class="you">Vous</span></span>
           <span v-if="pinnedRow.detail" class="dt">{{ pinnedRow.detail }}</span>
         </span>
         <span class="sc mono">{{ pinnedRow.score }}</span>

@@ -187,7 +187,7 @@ const status = computed(() => {
       />
     </template>
 
-    <div v-else class="big">Getting the next round…</div>
+    <div v-else class="big">Attente du prochain round…</div>
   </div>
 </template>
 

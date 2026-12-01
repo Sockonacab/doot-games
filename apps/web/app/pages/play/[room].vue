@@ -98,7 +98,7 @@ async function probeName(
       <div v-else class="gate">
         <div class="panel card">
           <DootLogo :size="48" />
-          <p class="lead">Joining room <b class="mono">{{ roomCode }}</b></p>
+          <p class="lead">En train de rejoindre <b class="mono">{{ roomCode }}</b></p>
           <JoinForm :initial-code="roomCode" :initial-name="savedName" :probe="probeName" @join="onJoin" @watch="onWatch" />
         </div>
       </div>

@@ -181,9 +181,9 @@ export function crownHeadline(leaderboard?: Array<{ name: string; score: number 
   const max = Math.max(...leaderboard.map((e) => (typeof e.score === 'number' ? e.score : 0)))
   if (max <= 0) return null
   const winners = leaderboard.filter((e) => e.score === max).map((e) => e.name)
-  if (winners.length === 1) return `${winners[0]} wins`
-  if (winners.length === 2) return `${winners[0]} & ${winners[1]} tie for the win`
-  return `${winners.length}-way tie: ${tieNames(winners)}`
+  if (winners.length === 1) return `${winners[0]} a gagné`
+  if (winners.length === 2) return `${winners[0]} & ${winners[1]} sont à égalité`
+  return `${winners.length}sont à égalité: ${tieNames(winners)}`
 }
 
 /**

@@ -133,7 +133,7 @@ function onNameInput() {
 <template>
   <form class="join-form" @submit.prevent="submit">
     <label class="fld">
-      <span>Room code</span>
+      <span>Code</span>
       <input
         ref="codeInput"
         v-model="code"
@@ -149,7 +149,7 @@ function onNameInput() {
       />
     </label>
     <label class="fld">
-      <span>Your name</span>
+      <span>Votre nom</span>
       <input
         ref="nameInput"
         v-model="name"
@@ -164,9 +164,9 @@ function onNameInput() {
     </label>
     <template v-if="!nameTaken && !roomFull">
       <DButton variant="primary" type="submit" block :disabled="checking">
-        {{ checking ? 'Checking…' : 'Join game' }}
+        {{ checking ? 'Checking…' : 'Rejoindre' }}
       </DButton>
-      <button type="button" class="link-btn watch-link" @click="watchOnly">Just watch instead</button>
+      <button type="button" class="link-btn watch-link" @click="watchOnly">Devenir spectateur</button>
     </template>
     <div v-if="roomFull" class="taken" role="alert">
       <p class="taken-msg">This room is full for players. You can still watch along.</p>
