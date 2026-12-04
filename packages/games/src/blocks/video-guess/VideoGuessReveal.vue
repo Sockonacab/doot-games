@@ -20,17 +20,17 @@ const answerLabel = computed(() => props.reveal?.correctLabel ?? '')
     <template v-if="correct">
       <div class="badge ok">&#10003;</div>
       <h2>Correct!</h2>
-      <p>Watch the ending on the big screen.</p>
+      <p>Bien joué. Regarde l'écran principal pour la suite.</p>
     </template>
     <template v-else-if="answered">
       <div class="badge no">&#10007;</div>
-      <h2>Not quite</h2>
-      <p>The ending was <b>{{ answerLabel }}</b>.</p>
+      <h2>Pas tout à fait</h2>
+      <p>La réponse était <b>{{ answerLabel }}</b>.</p>
     </template>
     <template v-else>
       <div class="badge no">&#8211;</div>
-      <h2>Time!</h2>
-      <p>The ending was <b>{{ answerLabel }}</b>.</p>
+      <h2>Temps écoulé!</h2>
+      <p>La réponse était <b>{{ answerLabel }}</b>.</p>
     </template>
   </div>
 </template>

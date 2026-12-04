@@ -412,16 +412,16 @@ useDootSeo({
 }
 .phone .pscr .opt {
   width: 100%;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgb(8, 44, 17);
   border-radius: 11px;
   padding: 9px;
   font-weight: 800;
   font-size: 12px;
-  color: #241910;
+  color: #ffffff;
 }
 .phone .pscr .opt.sel {
   background: var(--ink);
-  color: #fff;
+  color: #241910;
 }
 .float-badge {
   position: absolute;

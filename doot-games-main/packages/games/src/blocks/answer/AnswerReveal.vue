@@ -29,17 +29,17 @@ const theAnswer = computed(() => props.reveal?.answer ?? '')
     <template v-if="correct">
       <div class="badge ok" aria-hidden="true">&#10003;</div>
       <h2>Correct!</h2>
-      <p>Nice one. Check the big screen for the standings.</p>
+      <p>Bien joué. Regarde l'écran principal pour la suite.</p>
     </template>
     <template v-else-if="answered">
       <div class="badge no" aria-hidden="true">&#10007;</div>
-      <h2>Not quite</h2>
-      <p>You said <b>{{ myText }}</b>. The answer was <b>{{ theAnswer }}</b>.</p>
+      <h2>Pas tout à fait</h2>
+      <p>Tu as dit <b>{{ myText }}</b>. La réponse était <b>{{ theAnswer }}</b>.</p>
     </template>
     <template v-else>
       <div class="badge no" aria-hidden="true">&#8211;</div>
-      <h2>Time!</h2>
-      <p>The answer was <b>{{ theAnswer }}</b>.</p>
+      <h2>Temps écoulé!</h2>
+      <p>La réponse était <b>{{ theAnswer }}</b>.</p>
     </template>
   </div>
 </template>

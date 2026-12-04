@@ -43,17 +43,17 @@ onMounted(() => {
     <template v-else-if="correct">
       <div class="badge ok" aria-hidden="true">&#10003;</div>
       <h2>Correct!</h2>
-      <p>Nice. Check the big screen for the standings.</p>
+      <p>Bien joué. Regarde l'écran principal pour la suite.</p>
     </template>
     <template v-else-if="answered">
       <div class="badge no" aria-hidden="true">&#10007;</div>
-      <h2>Not quite</h2>
-      <p>The answer was <b>{{ answerLabel }}</b><template v-if="answerSublabel"> ({{ answerSublabel }})</template>.</p>
+      <h2>Pas tout à fait</h2>
+      <p>La réponse était <b>{{ answerLabel }}</b><template v-if="answerSublabel"> ({{ answerSublabel }})</template>.</p>
     </template>
     <template v-else>
       <div class="badge no" aria-hidden="true">&#8211;</div>
-      <h2>Time!</h2>
-      <p>The answer was <b>{{ answerLabel }}</b><template v-if="answerSublabel"> ({{ answerSublabel }})</template>.</p>
+      <h2>Temps écoulé!</h2>
+      <p>La réponse était <b>{{ answerLabel }}</b><template v-if="answerSublabel"> ({{ answerSublabel }})</template>.</p>
     </template>
   </div>
 </template>
