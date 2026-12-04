@@ -176,9 +176,9 @@ function onNameInput() {
       </button>
     </div>
     <div v-if="nameTaken" class="taken" role="alert">
-      <p class="taken-msg">That name is already in this room. Reconnect if it's you, or pick another.</p>
-      <DButton variant="primary" type="button" block @click="reconnect">It's me, reconnect</DButton>
-      <button type="button" class="link-btn" @click="pickAnother">Pick a different name</button>
+      <p class="taken-msg">Ce nom est déjà pris. Reconnectez-vous si c'est le votre, sinon prennez en un autre.</p>
+      <DButton variant="primary" type="button" block @click="reconnect">C'est moi ! Reconnection</DButton>
+      <button type="button" class="link-btn" @click="pickAnother">Choisir un autre nom</button>
     </div>
     <p v-if="error" class="err" role="alert">{{ error }}</p>
   </form>

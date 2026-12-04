@@ -11,7 +11,7 @@ export const doot: Theme = {
   description: 'Cozy dark winter night, warm ornament gold, holly red & evergreen accents, and gentle snowfall.',
   dark: true,
   tokens: {
-    bg: '#0E1A17',
+    bg: '#0a1e08',
     bg2: '#152622',
     surface: '#1A2D28',
     surface2: '#233B34',
@@ -23,7 +23,7 @@ export const doot: Theme = {
     primary: '#c20000',
     primaryInk: '#ffffff',
     c1: '#E04343',
-    c2: '#2FA36B',
+    c2: '#E04343',
     c3: '#51C7F5',
     c4: '#E04343',
     c5: '#52C47A',
