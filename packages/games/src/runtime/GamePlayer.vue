@@ -370,7 +370,7 @@ function reloadPage() {
       </div>
       <h2 class="prompt">{{ prompt }}</h2>
       <MediaFrame v-if="showImage" :src="image" class="player-img" max-h="38vh" @error="failedImage = true" />
-      <p v-if="hasAudio" class="audio-hint"><Icon name="mic" :size="16" /> Listen to the big screen</p>
+      <p v-if="hasAudio" class="audio-hint"><Icon name="mic" :size="16" /> Ecoutez sur le grand écran</p>
       <component
         :is="block.PlayerInput"
         :content="content"

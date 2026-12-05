@@ -222,10 +222,12 @@ const promptStyle = computed<Record<string, string> | undefined>(() => {
   return { fontSize: 'clamp(20px, 2vw, 26px)' }
 })
 const image = computed(() => content.value?.image as string | undefined)
+const revealImage = computed(() => content.value?.revealImage as string | undefined)
 // An audio clip prompt (Name That Tune): the big screen is the shared speaker, so
 // the host plays it. Phones get a "listen up" hint instead, to avoid 20 phones
 // echoing the same clip.
 const audio = computed(() => (content.value?.audio as string | undefined) || '')
+const revealAudio = computed(() => (content.value?.revealAudio as string | undefined) || '')
 // Hide an image that fails to load rather than show a broken glyph on the big
 // screen. Tracked per URL so a later round's valid image still renders.
 const failedImages = reactive(new Set<string>())
@@ -866,14 +868,23 @@ watch(
         <span v-if="subject" class="subject">{{ subject }}</span>
         <h1 class="prompt" :style="promptStyle">{{ prompt }}</h1>
         <MediaFrame
-          v-if="showImage"
+          v-if="(state != 'reveal' || !revealImage) && showImage"
           :src="image!"
           fill
           max-h="min(58vh, 600px)"
           class="stage-image"
           @error="failedImages.add(image!)"
         />
-        <AudioClip v-if="audio" :key="audio" :src="audio" class="stage-audio" :label="prompt || 'Listen'" />
+        <MediaFrame
+          v-if="revealImage && state === 'reveal'"
+          :src="revealImage!"
+          fill
+          max-h="min(58vh, 600px)"
+          class="stage-image"
+          @error="failedImages.add(revealImage!)"
+        />
+        <AudioClip v-if="state === 'reveal' && revealAudio" :key="revealAudio" :src="revealAudio" class="stage-audio" :label="prompt || 'Listen'" />
+        <AudioClip v-if="state != 'reveal' && audio" :key="audio" :src="audio" class="stage-audio" :label="prompt || 'Listen'" />
       </div>
       <div class="right">
         <component

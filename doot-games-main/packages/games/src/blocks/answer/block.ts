@@ -29,6 +29,14 @@ export const answerContentSchema = z.object({
     .string()
     .default('')
     .describe('Optional audio clip URL (for Name That Tune). The big screen plays it.'),
+  revealAudio: z
+    .string()
+    .default('')
+    .describe('Optional audio clip URL (for Name That Tune). The big screen plays it.'),
+  revealImage: z
+    .string()
+    .default('')
+    .describe('Optional picture shown on the big screen at the reveal, in place of the question picture (e.g. the answer in context).'),
   /** Accepted answers; the first is shown as THE answer, the rest are synonyms.
    *  Stripped to [] in the published content (it is the answer key). */
   answers: z
@@ -83,6 +91,8 @@ export const answerBlock = defineBlock<AnswerContent, AnswerInput>({
     prompt: 'What is the capital of France?',
     image: '',
     audio: '',
+    revealAudio: '',
+    revealImage: '',
     answers: ['Paris'],
     fuzzy: true,
     timer: 30,

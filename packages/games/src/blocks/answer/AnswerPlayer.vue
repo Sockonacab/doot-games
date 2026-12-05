@@ -22,7 +22,7 @@ function onInput(e: Event) {
       :value="modelValue.text"
       :maxlength="MAX"
       :disabled="disabled"
-      placeholder="Type your answer..."
+      placeholder="Tappez votre réponse..."
       enterkeyhint="done"
       autocomplete="off"
       autocapitalize="off"

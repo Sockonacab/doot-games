@@ -1315,7 +1315,7 @@ onScopeDispose(() => {
                       <div class="kicker">{{ blockFor(cur)?.name }}</div>
                       <h3 class="ed-phone-prompt">{{ previewPrompt || promptOf(cur) }}</h3>
                       <img v-if="previewContent.image" :src="previewContent.image as string" alt="" class="ed-phone-img" />
-                      <p v-if="previewContent.audio" class="ed-audio-hint">Listen to the big screen</p>
+                      <p v-if="previewContent.audio" class="ed-audio-hint">Ecoutez sur le grand écran</p>
                     </template>
                     <template v-if="isDerived(cur)">
                       <p class="ed-preview-hint">Filled in live from the previous round, for example:</p>
