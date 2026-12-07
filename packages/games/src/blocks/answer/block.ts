@@ -29,10 +29,18 @@ export const answerContentSchema = z.object({
     .string()
     .default('')
     .describe('Optional audio clip URL (for Name That Tune). The big screen plays it.'),
+  autoPlayAudio: z
+    .boolean()
+    .default(false)
+    .describe(''),
   revealAudio: z
     .string()
     .default('')
     .describe('Optional audio clip URL (for Name That Tune). The big screen plays it.'),
+  autoPlayRevealAudio: z
+    .boolean()
+    .default(false)
+    .describe(''),
   revealImage: z
     .string()
     .default('')
@@ -91,7 +99,9 @@ export const answerBlock = defineBlock<AnswerContent, AnswerInput>({
     prompt: 'What is the capital of France?',
     image: '',
     audio: '',
+    autoPlayAudio: false,
     revealAudio: '',
+    autoPlayRevealAudio: false,
     revealImage: '',
     answers: ['Paris'],
     fuzzy: true,

@@ -11,9 +11,9 @@
  *   "couldn't load" note instead of breaking the round.
  * The user controls volume/mute via their device; clips are user-provided URLs.
  */
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 
-withDefaults(defineProps<{ src: string; label?: string }>(), { label: 'Audio clip' })
+const props = withDefaults(defineProps<{ src: string; label?: string; autoplay?: boolean }>(), { label: 'Audio clip', autoplay: false })
 const el = ref<HTMLAudioElement | null>(null)
 const playing = ref(false)
 const cur = ref(0)
@@ -25,17 +25,22 @@ function toggle() {
   if (!a || failed.value) return
   if (a.paused) {
     a.play()
-      .then(() => {
-        playing.value = true
-      })
-      .catch(() => {
-        /* a blocked/failed play is a no-op, not a crash */
-      })
+    .then(() => {
+      playing.value = true
+    })
+    .catch(() => {
+      /* a blocked/failed play is a no-op, not a crash */
+    })
   } else {
     a.pause()
     playing.value = false
   }
 }
+
+onMounted(() => {
+  if (props.autoplay) toggle();
+});
+
 function onTime() {
   cur.value = el.value?.currentTime ?? 0
 }

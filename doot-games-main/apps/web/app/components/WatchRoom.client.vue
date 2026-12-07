@@ -8,7 +8,7 @@
 import { createClaspRelay } from '@doot-games/engine'
 import { provideDootRoom, useDootRoom } from '@doot-games/engine/vue'
 import { type ViewerState, createViewer, webrtcSupported } from '@doot-games/games'
-import { onScopeDispose, ref, shallowRef, watch } from 'vue'
+import { onMounted, onScopeDispose, ref, shallowRef, watch } from 'vue'
 
 const props = defineProps<{ room: string }>()
 const code = props.room

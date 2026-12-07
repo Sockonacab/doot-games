@@ -227,7 +227,9 @@ const revealImage = computed(() => content.value?.revealImage as string | undefi
 // the host plays it. Phones get a "listen up" hint instead, to avoid 20 phones
 // echoing the same clip.
 const audio = computed(() => (content.value?.audio as string | undefined) || '')
+const autoPlayAudio = computed(() => (content.value?.autoPlayAudio as boolean) || false)
 const revealAudio = computed(() => (content.value?.revealAudio as string | undefined) || '')
+const autoPlayRevealAudio = computed(() => (content.value?.autoPlayRevealAudio as boolean) || false)
 // Hide an image that fails to load rather than show a broken glyph on the big
 // screen. Tracked per URL so a later round's valid image still renders.
 const failedImages = reactive(new Set<string>())
@@ -396,6 +398,10 @@ watch(state, (s) => {
   if (s === 'reveal') {
     pushStandings()
     if (!isDisplay.value) sfx.value?.reveal()
+
+    if (autoPlayRevealAudio) {
+      console.info("autoplay reveal")
+    }
   }
 })
 
@@ -883,8 +889,8 @@ watch(
           class="stage-image"
           @error="failedImages.add(revealImage!)"
         />
-        <AudioClip v-if="state === 'reveal' && revealAudio" :key="revealAudio" :src="revealAudio" class="stage-audio" :label="prompt || 'Listen'" />
-        <AudioClip v-if="state != 'reveal' && audio" :key="audio" :src="audio" class="stage-audio" :label="prompt || 'Listen'" />
+        <AudioClip v-if="state != 'reveal' && audio" :key="audio" :autoplay="autoPlayAudio" :src="audio" class="stage-audio" :label="prompt || 'Listen'" />
+        <AudioClip v-if="state === 'reveal' && revealAudio" :key="revealAudio" :autoplay="autoPlayRevealAudio" :src="revealAudio" class="stage-audio" :label="prompt || 'Listen'" />
       </div>
       <div class="right">
         <component
