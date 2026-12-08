@@ -41,7 +41,7 @@ export const answerContentSchema = z.object({
     .boolean()
     .default(false)
     .describe(''),
-  revealImage: z
+  revealInPlaceImage: z
     .string()
     .default('')
     .describe('Optional picture shown on the big screen at the reveal, in place of the question picture (e.g. the answer in context).'),
@@ -102,7 +102,7 @@ export const answerBlock = defineBlock<AnswerContent, AnswerInput>({
     autoPlayAudio: false,
     revealAudio: '',
     autoPlayRevealAudio: false,
-    revealImage: '',
+    revealInPlaceImage: '',
     answers: ['Paris'],
     fuzzy: true,
     timer: 30,

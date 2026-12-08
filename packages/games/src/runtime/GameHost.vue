@@ -222,7 +222,7 @@ const promptStyle = computed<Record<string, string> | undefined>(() => {
   return { fontSize: 'clamp(20px, 2vw, 26px)' }
 })
 const image = computed(() => content.value?.image as string | undefined)
-const revealImage = computed(() => content.value?.revealImage as string | undefined)
+const revealInPlaceImage = computed(() => content.value?.revealInPlaceImage as string | undefined)
 // An audio clip prompt (Name That Tune): the big screen is the shared speaker, so
 // the host plays it. Phones get a "listen up" hint instead, to avoid 20 phones
 // echoing the same clip.
@@ -874,7 +874,7 @@ watch(
         <span v-if="subject" class="subject">{{ subject }}</span>
         <h1 class="prompt" :style="promptStyle">{{ prompt }}</h1>
         <MediaFrame
-          v-if="(state != 'reveal' || !revealImage) && showImage"
+          v-if="(state != 'reveal' || !revealInPlaceImage) && showImage"
           :src="image!"
           fill
           max-h="min(58vh, 600px)"
@@ -882,12 +882,12 @@ watch(
           @error="failedImages.add(image!)"
         />
         <MediaFrame
-          v-if="revealImage && state === 'reveal'"
-          :src="revealImage!"
+          v-if="revealInPlaceImage && state === 'reveal'"
+          :src="revealInPlaceImage!"
           fill
           max-h="min(58vh, 600px)"
           class="stage-image"
-          @error="failedImages.add(revealImage!)"
+          @error="failedImages.add(revealInPlaceImage!)"
         />
         <AudioClip v-if="state != 'reveal' && audio" :key="audio" :autoplay="autoPlayAudio" :src="audio" class="stage-audio" :label="prompt || 'Listen'" />
         <AudioClip v-if="state === 'reveal' && revealAudio" :key="revealAudio" :autoplay="autoPlayRevealAudio" :src="revealAudio" class="stage-audio" :label="prompt || 'Listen'" />
